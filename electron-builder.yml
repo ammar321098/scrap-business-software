@@ -1,0 +1,39 @@
+# Electron Builder config - lightweight Windows .exe installer
+# Publisher: Aurelium Soft
+appId: com.aureliumsoft.scrapmanager
+productName: HM Traders
+copyright: Copyright © 2025 Aurelium Soft. All rights reserved.
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - package.json
+
+asar: true
+asarUnpack:
+  - node_modules/sqlite3/**/*
+compression: maximum
+
+win:
+  target: nsis
+  # icon: build/icon.ico  # Optional: add 256x256 icon.ico to build/ for custom app icon (uses default if omitted)
+  publisherName: Aurelium Soft
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: true
+  perMachine: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  menuCategory: Aurelium Soft
+  shortcutName: HM Traders
+  uninstallDisplayName: HM Traders (Aurelium Soft)
+  artifactName: HM-Traders-Setup-${version}.${ext}
+  runAfterFinish: true
+
+extraMetadata:
+  main: src/main.js
